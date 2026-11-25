@@ -1,0 +1,3 @@
+Bonjour le monde!
+Bienvenue dans le cours INF155
+et le monde des pointeurs!

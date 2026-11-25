@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #define TAILLE_MAX_ESPECE 20
 
@@ -28,5 +29,6 @@ typedef struct animal {
 
 Animal* animal_creer(int id, const char* nom, const char* espece);
 void animal_liberer(Animal* animal);
+void animal_afficher(const Animal* animal);
 
 #endif //REFUGEETAPE2_ANIMAL_H

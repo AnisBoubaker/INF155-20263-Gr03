@@ -36,3 +36,16 @@ void animal_liberer(Animal* animal) {
     animal->nom = NULL;
     free(animal);
 }
+
+void animal_afficher(const Animal* animal) {
+    printf("[%d] %s (%s), Naissance: %d/%d/%d, %.2lf Kg, %s\n",
+        animal->id,
+        animal->nom,
+        animal->espece,
+        animal->date_naissance.jour,
+        animal->date_naissance.mois,
+        animal->date_naissance.annee,
+        animal->poids,
+        animal->est_disponible?"Disponible":"Non disponible"
+        );
+}
