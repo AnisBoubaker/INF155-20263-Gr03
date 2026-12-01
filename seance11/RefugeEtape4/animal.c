@@ -38,16 +38,23 @@ void animal_liberer(Animal* animal) {
 }
 
 void animal_afficher(const Animal* animal) {
-    printf("[%d] %s (%s), Naissance: %d/%d/%d, %.2lf Kg, %s\n",
+    printf("[%d] %s (%s), Naissance: %d/%d/%d, %.2lf Kg, ",
         animal->id,
         animal->nom,
         animal->espece,
         animal->date_naissance.jour,
         animal->date_naissance.mois,
         animal->date_naissance.annee,
-        animal->poids,
-        animal->est_disponible?"Disponible":"Non disponible"
+        animal->poids
         );
+    switch (animal->est_disponible) {
+        case PAS_DISPO: printf("Non disponible"); break;
+        case DISPO: printf("Disponible"); break;
+        case DISPO_URGENCE: printf("Disponible en urgence!"); break;
+        case DISPO_2SEMAINES: printf("Disponible sous 2 semaines");break;
+        default: printf("Disponibilite inconnue.");
+    }
+    printf("\n");
 }
 
 int animal_sauvegarder(const Animal* animal, FILE* fichier) {
