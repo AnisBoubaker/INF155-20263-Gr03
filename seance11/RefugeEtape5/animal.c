@@ -4,6 +4,13 @@
 
 #include "animal.h"
 
+//Déclaration des prototypes de fonctions privées
+/*
+ *Le mot clé static devant le prototype: Fonction inaccessible depuis tout
+ *autre fichier autre que ce fichier .c
+ */
+static double** allouer_tab2d_doubles(int nb_lignes, int nb_colonnes);
+
 // Constructeur d'un animal
 Animal* animal_creer(int id, const char* nom, const char* espece) {
     Animal *animal = NULL;
@@ -113,5 +120,9 @@ Animal* animal_ouvrir(FILE* fichier) {
 
     //free(animal_lu.nom);
     return animal_retourne;
+}
+
+static double** allouer_tab2d_doubles(int nb_lignes, int nb_colonnes) {
+
 }
 
