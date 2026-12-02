@@ -24,6 +24,9 @@ typedef enum {
     DISPO_2SEMAINES
 } Disponibilite_Animal;
 
+#define NB_MOIS_NOURRITURE 12
+#define NB_JOURS_PAR_MOIS 31
+
 typedef struct animal {
     int id;
     char *nom;

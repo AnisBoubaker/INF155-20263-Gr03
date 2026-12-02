@@ -10,6 +10,7 @@
  *autre fichier autre que ce fichier .c
  */
 static double** allouer_tab2d_doubles(int nb_lignes, int nb_colonnes);
+static void liberer_tab2d_double(double** tab, int nb_ligne)
 
 // Constructeur d'un animal
 Animal* animal_creer(int id, const char* nom, const char* espece) {
@@ -31,8 +32,11 @@ Animal* animal_creer(int id, const char* nom, const char* espece) {
         return NULL;
     }
     strcpy(animal->nom, nom);
-
     strcpy(animal->espece, espece);
+    animal->nourriture = allouer_tab2d_doubles(NB_MOIS_NOURRITURE, NB_JOURS_PAR_MOIS);
+    if (animal->nourriture == NULL) {
+        animal_liberer(animal);
+    }
 
     return animal;
 }
@@ -40,6 +44,7 @@ Animal* animal_creer(int id, const char* nom, const char* espece) {
 //Destructeur
 void animal_liberer(Animal* animal) {
     free(animal->nom);
+    liberer_tab2d_double(animal->nourriture, NB_MOIS_NOURRITURE);
     animal->nom = NULL;
     free(animal);
 }
@@ -123,6 +128,29 @@ Animal* animal_ouvrir(FILE* fichier) {
 }
 
 static double** allouer_tab2d_doubles(int nb_lignes, int nb_colonnes) {
+    double** tab = NULL;
 
+    tab = (double**)malloc(sizeof(double*)*nb_lignes);
+    if (tab == NULL) {
+        return NULL;
+    }
+    for (int i=0; i<nb_lignes; i++) {
+        tab[i] = (double*)malloc(sizeof(double)*nb_colonnes);
+        if (tab[i] == NULL) {
+            for (int j=0; j<i; j++) {
+                free(tab[j]);
+            }
+            free(tab);
+            return NULL;
+        }
+    }
+    return tab;
+}
+
+static void liberer_tab2d_double(double** tab, int nb_ligne) {
+    for (int i=0; i<nb_ligne; i++) {
+        free(tab[i]);
+    }
+    free(tab);
 }
 
